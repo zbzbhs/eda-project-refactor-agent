@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "mode": "read-only-analysis",
+  "rootName": "backup-v2-broken",
+  "fileCount": 14,
+  "totalBytes": 1673157,
+  "symlinkCount": 0,
+  "manifest": {"status":"pass","name":"BreathingLED555","format":"folder","declaredCounts":{"schematics":1,"sheets":1,"pcbs":1,"panels":1},"missingDocumentCount":0,"brokenInternalReferenceCount":0,"note":"Project document references resolve; this does not prove the backup is valid for editing."},
+  "projectAmbiguity": {
+    "manifestPaths":["BreathingLED555.eprj3","disk-leftover/BreathingLED555-dir/BreathingLED555.eprj3"],
+    "legacyProjectPaths":["disk-leftover/BreathingLED555-2.eprj2"],
+    "exactDuplicateGroups":[
+      ["disk-leftover/BreathingLED555-dir/eprj3-intro.md","eprj3-intro.md"],
+      ["disk-leftover/BreathingLED555-dir/panel/Panel1.epan2","panel/Panel1.epan2"],
+      ["disk-leftover/BreathingLED555-dir/pcb/PCB1.epcb2","pcb/PCB1.epcb2"],
+      ["disk-leftover/BreathingLED555-dir/sch/Schematic1_1/Schematic1_1.ecfg","sch/Schematic1/Schematic1.ecfg"]
+    ],
+    "status":"review","note":"Tool does not choose an authoritative copy."
+  },
+  "checks":[{"id":"P001","status":"pass"},{"id":"P002","status":"pass"},{"id":"P003","status":"review"},{"id":"P004","status":"not-covered"}]
+}

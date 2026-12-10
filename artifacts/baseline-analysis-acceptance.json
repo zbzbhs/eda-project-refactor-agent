@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mode": "read-only-analysis",
+  "rootName": "BreathingLED555",
+  "fileCount": 6,
+  "totalBytes": 732702,
+  "symlinkCount": 0,
+  "manifest": {
+    "status": "pass",
+    "name": "BreathingLED555",
+    "format": "folder",
+    "declaredCounts": {"schematics":1,"sheets":1,"pcbs":1,"panels":1},
+    "declaredFoldersPresent": {"sch":true,"pcb":true,"panel":true},
+    "documentReferences": [
+      {"kind":"schematic-sheet","declared":"Schematic1_1/P1.esch2","path":"sch/Schematic1_1/P1.esch2","status":"resolved"},
+      {"kind":"pcb","declared":"PCB1.epcb2","path":"pcb/PCB1.epcb2","status":"resolved"},
+      {"kind":"panel","declared":"Panel1.epan2","path":"panel/Panel1.epan2","status":"resolved"}
+    ],
+    "internalReferences": [
+      {"kind":"schematics-to-board","source":"30f37c732d4bc809","target":"4486bd36d8107628","status":"resolved"},
+      {"kind":"pcbs-to-board","source":"8fdd45cf27e50c62","target":"4486bd36d8107628","status":"resolved"},
+      {"kind":"sheet-to-schematic","source":"014ee6d322f76281","target":"30f37c732d4bc809","status":"resolved"}
+    ],
+    "missingDocumentCount": 0,
+    "brokenInternalReferenceCount": 0,
+    "note":"Checks filenames and UUID links only; does not establish electrical function, DRC or manufacturability."
+  },
+  "projectAmbiguity": {"manifestPaths":["BreathingLED555.eprj3"],"legacyProjectPaths":[],"exactDuplicateGroups":[],"status":"pass"},
+  "checks": [
+    {"id":"P001","status":"pass"},
+    {"id":"P002","status":"pass"},
+    {"id":"P003","status":"pass"},
+    {"id":"P004","status":"not-covered"}
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "baseline": {"fileCount": 6, "schematics": 1, "pcbs": 1, "panels": 1, "errors": 0, "warnings": 1, "info": 1},
+  "brokenBackup": {"fileCount": 14, "schematics": 1, "pcbs": 1, "panels": 1, "missingFolders": [], "review": "Contains multiple manifests, legacy project containers and exact duplicate hash groups; the tool must request human selection without deleting or choosing a copy."}
+}
