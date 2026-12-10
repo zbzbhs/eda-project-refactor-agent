@@ -1,0 +1,11 @@
+{
+  "name": "eda-project-refactor-agent",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Read-only discovery and evidence-first revision planning for JLCEDA Pro projects",
+  "bin": { "eda-agent": "./src/cli.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
