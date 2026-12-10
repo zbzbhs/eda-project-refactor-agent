@@ -1,29 +1,29 @@
-# Case 003: Mixed backup copies need human selection
+# 案例 003：混合备份需要人工选择
 
-## Goal
-Detect when an extracted folder contains more than one plausible project copy, old project containers, or byte-identical files from retained backups. The tool reports the evidence and asks the user to select the authoritative copy; it never guesses or deletes files.
+## 目标
+发现解压目录中同时存在多个可能的工程副本、旧工程容器或逐字节相同的备份文件。工具只报告证据并要求用户选择权威副本，不自动猜测或删除文件。
 
-## Inputs
-- Baseline folder: local `555-breathing-led/backup-v1/BreathingLED555`
-- Mixed-copy folder: local `555-breathing-led/backup-v2-broken`
-- This repository contains report JSON only, not the user's EDA project files.
+## 输入
+- 基线目录：本地 `555-breathing-led/backup-v1/BreathingLED555`
+- 混合副本目录：本地 `555-breathing-led/backup-v2-broken`
+- 仓库仅保存分析结果摘要，不包含用户的 EDA 工程文件。
 
-## Command
+## 命令
 
 ```bash
 node src/cli.js analyze /path/to/backup-v2-broken --out artifacts/backup-ambiguity.json
 ```
 
-## Observed result
-- Baseline: 1 current `.eprj3` manifest, no legacy `.eprj2` container; no ambiguity flag.
-- Mixed copy: 2 current `.eprj3` manifests, 1 legacy `.eprj2` container, and 4 exact duplicate groups. Check `P003` returns `review` and enumerates the manifest paths and duplicate groups.
-- Manifest document paths and UUID links resolve in both folders. This example does not establish that either backup is corrupt; it establishes that the folder contains multiple plausible copies and needs human selection.
+## 实测结果
+- 基线：1 份当前格式 `.eprj3` 清单，没有旧 `.eprj2` 容器，不触发副本歧义。
+- 混合副本：2 份当前格式 `.eprj3` 清单、1 份旧 `.eprj2` 容器和 4 组 SHA-256 完全一致的文件。检查 `P003` 标记为 `review`，并列出清单路径和重复文件组。
+- 两份目录里的清单文件路径和 UUID 关系都能解析。本案例不证明任何一份副本损坏；它证明目录里有多个可能副本，需要人工选定。
 
-## Acceptance
-- Report includes paths for all current and legacy project containers.
-- Byte-identical files are grouped by SHA-256; differing files are not called duplicates.
-- The tool leaves the input tree unchanged and never picks a winner automatically.
-- `node --test` covers clean projects, mixed backup copies and missing declared files.
+## 验收
+- 报告列出全部当前格式与旧格式工程容器路径。
+- 按 SHA-256 分组逐字节一致文件；不把内容不同的文件称作重复。
+- 工具不写入输入目录，不自动选择胜出副本。
+- `node --test` 覆盖干净工程、混合备份和缺失清单文件三种情况。
 
-## Limits
-Hash equality only proves byte equality. It does not prove which copy is authoritative or whether the EDA project is electrically correct, manufacturable or safe to power.
+## 限制
+哈希一致只能证明字节相同，不能证明哪个副本是权威版本，也不能证明工程电气正确、可制造或可安全上电。
